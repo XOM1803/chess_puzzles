@@ -7,6 +7,8 @@ export const LEVELS = [
   { id: 'easy', title: 'Лёгкие', mateIn: 1 },
   { id: 'medium', title: 'Средние', mateIn: 2 },
   { id: 'hard', title: 'Сложные', mateIn: 3 },
+  // Key moments from news posts (top games)
+  { id: 'news', title: 'Из новостей', theme: true },
   // Opening trainer: play the main line, the app answers for the opponent
   { id: 'openings', title: 'Дебюты', theme: true },
   // Tactics by theme (from Lichess)
@@ -130,6 +132,18 @@ export const PUZZLES = [
   { id: 'lc_tkFSa', level: 'hard', fen: 'rnb1r1k1/1p3p2/2pq3p/p2p2p1/3P2nB/2NBPK2/PPQ1NPP1/R6R b - - 3 15', moves: ['g4h2', 'h1h2', 'g5g4'] }, // Lichess tkFSa, рейтинг 2370
   { id: 'lc_7venx', level: 'hard', fen: 'r2q1r2/p1pp3k/1p5p/4Bp1Q/2B5/8/PPb2PPP/R5K1 w - - 1 18', moves: ['c4g8', 'f8g8', 'h5f7', 'g8g7', 'f7g7'] }, // Lichess 7venx, рейтинг 2387
 
+  // News: key moments from top games (checked with Stockfish)
+  {
+    id: 'wch26_g5',
+    level: 'news',
+    title: 'Синдаров — Гукеш, матч за звание чемпиона мира 2026, партия 5',
+    goal: 'Белые: накажи ошибку чемпиона',
+    fen: '3rk3/5p1p/p3p1pP/1p2P1P1/P1p5/2P1QPK1/1P1q4/R7 w - - 1 32',
+    moves: ['e3d2', 'd8d2', 'a4b5'],
+    mate: false,
+    explanation:
+      'Гукеш в цейтноте сыграл 31…Фd2? Синдаров сразу разменял ферзей 32.Фxd2 Лxd2 и ударом 33.axb5 вскрыл линию «a» для своей ладьи. Ладья ворвалась в лагерь чёрных, а пешки g5 и h6 решили партию на 47-м ходу.',
+  },
   // Openings: the whole main line, last move is the player's. mate: false, hint shows the full move
   {
     id: 'italian',
