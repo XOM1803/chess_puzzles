@@ -17,6 +17,8 @@ if ! [[ "$POST" =~ ^[A-Za-z0-9_-]+$ ]]; then
 fi
 
 DIR="posts/$POST"
+# optional custom button text
+if [ -f "$DIR/button.txt" ]; then BUTTON=$(head -1 "$DIR/button.txt"); fi
 if [ ! -f "$DIR/text.txt" ]; then
   echo "::error::Не найден файл $DIR/text.txt"
   exit 1

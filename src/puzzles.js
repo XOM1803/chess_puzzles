@@ -7,6 +7,8 @@ export const LEVELS = [
   { id: 'easy', title: 'Лёгкие', mateIn: 1 },
   { id: 'medium', title: 'Средние', mateIn: 2 },
   { id: 'hard', title: 'Сложные', mateIn: 3 },
+  // Opening trainer: play the main line, the app answers for the opponent
+  { id: 'openings', title: 'Дебюты', theme: true },
   // Tactics by theme (from Lichess)
   { id: 'fork', title: 'Вилка', theme: true },
   { id: 'pin', title: 'Связка', theme: true },
@@ -128,6 +130,40 @@ export const PUZZLES = [
   { id: 'lc_tkFSa', level: 'hard', fen: 'rnb1r1k1/1p3p2/2pq3p/p2p2p1/3P2nB/2NBPK2/PPQ1NPP1/R6R b - - 3 15', moves: ['g4h2', 'h1h2', 'g5g4'] }, // Lichess tkFSa, рейтинг 2370
   { id: 'lc_7venx', level: 'hard', fen: 'r2q1r2/p1pp3k/1p5p/4Bp1Q/2B5/8/PPb2PPP/R5K1 w - - 1 18', moves: ['c4g8', 'f8g8', 'h5f7', 'g8g7', 'f7g7'] }, // Lichess 7venx, рейтинг 2387
 
+  // Openings: the whole main line, last move is the player's. mate: false, hint shows the full move
+  {
+    id: 'italian',
+    level: 'openings',
+    title: 'Итальянская партия',
+    goal: 'Белые: разыграй Итальянскую партию',
+    fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    moves: ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1c4', 'f8c5', 'c2c3', 'g8f6', 'd2d3', 'd7d6', 'e1g1'],
+    mate: false,
+    explanation:
+      'Белые заняли центр пешкой e4, вывели коня и слона, а слон c4 нацелен на слабую пешку f7. Пешки c3 и d3 готовят продвижение d4, а рокировка уводит короля в безопасность. Главные правила дебюта: центр, развитие фигур, рокировка.',
+  },
+  {
+    id: 'spanish',
+    level: 'openings',
+    title: 'Испанская партия',
+    goal: 'Белые: разыграй Испанскую партию',
+    fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    moves: ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1b5', 'a7a6', 'b5a4', 'g8f6', 'e1g1', 'f8e7', 'f1e1'],
+    mate: false,
+    explanation:
+      'Слон b5 давит на коня c6, который защищает пешку e5. Белые рокируют пораньше, а ладья e1 укрепляет центр. Один из самых старых и любимых дебютов чемпионов мира.',
+  },
+  {
+    id: 'queens_gambit',
+    level: 'openings',
+    title: 'Ферзевый гамбит',
+    goal: 'Белые: разыграй Ферзевый гамбит',
+    fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    moves: ['d2d4', 'd7d5', 'c2c4', 'e7e6', 'b1c3', 'g8f6', 'c1g5', 'f8e7', 'e2e3', 'e8g8', 'g1f3'],
+    mate: false,
+    explanation:
+      'Ход c4 предлагает пешку, чтобы отвлечь чёрную пешку d5 из центра. Чёрные не берут, а укрепляются ходом e6. Белые спокойно развивают фигуры и давят связкой слоном g5.',
+  },
   // Tactics by theme, from Lichess (CC0). mate: false -> exact moves required
   { id: 'lc_kH0Jh', level: 'fork', goal: 'Чёрные: найди вилку', mate: false, fen: 'rnb1k2r/1p3ppp/p3p3/2p1P3/P1B2Bnq/2P5/1P3PPP/RN1QR1K1 b kq - 2 12', moves: ['h4f2', 'g1h1', 'f2f4'] }, // рейтинг 1226
   { id: 'lc_0PV5p', level: 'fork', goal: 'Чёрные: найди вилку', mate: false, fen: 'r1b1k1r1/p2n1pb1/2pR1np1/q3p1B1/4P3/1PN2Q2/P1P2PP1/2K2BNR b q - 0 14', moves: ['a5a3', 'c1b1', 'a3d6'] }, // рейтинг 1284

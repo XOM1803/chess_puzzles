@@ -105,7 +105,10 @@ function PuzzleView({ puzzle, label, solved, onSolved, onNext }) {
 
   function showHint() {
     if (status !== 'play') return
-    setMarks({ [puzzle.moves[step].slice(0, 2)]: COLORS.hint })
+    const move = puzzle.moves[step]
+    // openings: show the whole move (from + to), other puzzles: only the piece
+    if (puzzle.level === 'openings') setMarks({ [move.slice(0, 2)]: COLORS.hint, [move.slice(2, 4)]: COLORS.hint })
+    else setMarks({ [move.slice(0, 2)]: COLORS.hint })
     haptic('select')
   }
 
