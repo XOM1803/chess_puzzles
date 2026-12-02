@@ -25,7 +25,15 @@ if [ ! -f "$DIR/text.txt" ]; then
 fi
 
 URL="https://t.me/$BOT_USERNAME/$APP_NAME?startapp=$POST"
-KEYBOARD=$(jq -nc --arg t "$BUTTON" --arg u "$URL" '{inline_keyboard: [[{text: $t, url: $u}]]}')
+if [ -f "$DIR/article.html" ]; then
+  # long article: publish it on Telegraph first, then add a second button
+  ARTICLE_URL=$(python3 scripts/telegraph.py "$POST")
+  echo "Статья опубликована: $ARTICLE_URL"
+  KEYBOARD=$(jq -nc --arg a "$ARTICLE_URL" --arg t "$BUTTON" --arg u "$URL" \
+    '{inline_keyboard: [[{text: "📖 Читать статью", url: $a}], [{text: $t, url: $u}]]}')
+else
+  KEYBOARD=$(jq -nc --arg t "$BUTTON" --arg u "$URL" '{inline_keyboard: [[{text: $t, url: $u}]]}')
+fi
 PHOTO=$(ls "$DIR"/photo.* 2>/dev/null | head -1 || true)
 API="https://api.telegram.org/bot$TOKEN"
 

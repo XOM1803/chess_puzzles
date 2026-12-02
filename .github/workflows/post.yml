@@ -48,6 +48,8 @@ jobs:
           EVENT: ${{ github.event_name }}
           INPUT_POST: ${{ inputs.post }}
           INPUT_BUTTON: ${{ inputs.button }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
         run: |

@@ -11,6 +11,7 @@ export const LEVELS = [
   { id: 'news', title: 'Из новостей', theme: true },
   // Opening trainer: play the main line, the app answers for the opponent
   { id: 'openings', title: 'Дебюты', theme: true },
+  { id: 'dragon', title: 'Дракон в бою', theme: true },
   // Tactics by theme (from Lichess)
   { id: 'fork', title: 'Вилка', theme: true },
   { id: 'pin', title: 'Связка', theme: true },
@@ -179,6 +180,28 @@ export const PUZZLES = [
       'Сицилианская защита, вариант «Гиперускоренный дракон»: чёрные сразу ставят слона на g7 и не боятся раннего выхода белого ферзя. Короли рокировали в разные стороны, и Синдаров пожертвовал ладью за коня — 13…Лxf3! Магнус Карлсен объяснил идею так: жертва открывает большую диагональ для слона g7 и убирает коня, который контролировал важные центральные поля. Через 12 ходов Гукеш сдался.',
   },
   {
+    id: 'dragon_main',
+    level: 'openings',
+    title: 'Сицилианский дракон',
+    goal: 'Чёрные: разыграй дракона',
+    fen: 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1',
+    moves: ['c7c5',  'g1f3',  'd7d6',  'd2d4',  'c5d4',  'f3d4',  'g8f6',  'b1c3',  'g7g6',  'c1e3',  'f8g7',  'f2f3',  'e8g8',  'd1d2',  'b8c6',  'f1c4',  'c8d7'],
+    mate: false,
+    explanation:
+      'Чёрные разменяли пешку c на центральную пешку d, поставили слона на g7 («огнедышащий» слон бьёт по большой диагонали) и рокировали. Ход …Сd7 готовит …Лc8: по полуоткрытой линии «c» чёрные будут атаковать ферзевый фланг, куда белые обычно рокируют.',
+  },
+  {
+    id: 'yugoslav',
+    level: 'openings',
+    title: 'Югославская атака',
+    goal: 'Белые: разыграй Югославскую атаку против дракона',
+    fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    moves: ['e2e4',  'c7c5',  'g1f3',  'd7d6',  'd2d4',  'c5d4',  'f3d4',  'g8f6',  'b1c3',  'g7g6',  'c1e3',  'f8g7',  'f2f3',  'e8g8',  'd1d2',  'b8c6',  'f1c4',  'c8d7',  'e1c1',  'a8c8',  'c4b3'],
+    mate: false,
+    explanation:
+      'Белые поставили Сe3, f3 и Фd2 (теперь можно разменять «дракона» ходом Сh6), сыграли Сc4, чтобы мешать чёрным прорваться d6–d5, и рокировали в длинную сторону. Слон уходит на b3, чтобы не попасть под удар по линии «c». Дальше обычно h4–h5 и g4: гонка атак на разных флангах.',
+  },
+  {
     id: 'queens_gambit',
     level: 'openings',
     title: 'Ферзевый гамбит',
@@ -189,6 +212,17 @@ export const PUZZLES = [
     explanation:
       'Ход c4 предлагает пешку, чтобы отвлечь чёрную пешку d5 из центра. Чёрные не берут, а укрепляются ходом e6. Белые спокойно развивают фигуры и давят связкой слоном g5.',
   },
+  // Dragon in action: puzzles from games with the Sicilian Dragon (Lichess opening tag)
+  { id: 'lc_6Ss3k', level: 'dragon', fen: '5rk1/pp1bppbp/3p1np1/4n3/3NP2P/1Bq1BP2/P1PQ2P1/2KR3R b - - 1 15', moves: ['c3a1'] }, // рейтинг 1143
+  { id: 'lc_2qf9p', level: 'dragon', fen: 'r1b2r2/pp4kp/3p1Nq1/4ppQ1/4P3/8/PPP2PP1/R3K2R w KQ - 7 19', moves: ['h1h7'] }, // рейтинг 1201
+  { id: 'lc_0Qh1B', level: 'dragon', fen: '2r2rk1/ppq1ppB1/3pb1pp/8/4P1PP/P4P2/P1P1N1B1/1K1RQ2R b - - 0 18', moves: ['c7c2', 'b1a1', 'c2a2'] }, // рейтинг 1293
+  { id: 'lc_c2Og5', level: 'dragon', fen: 'r1b2rkb/pp2pp1p/3p1np1/3N4/4P3/4BP2/qPPQ2PP/2KR1B1R w - - 0 13', moves: ['d5e7', 'g8g7', 'e3h6'] }, // рейтинг 1365
+  { id: 'lc_Q9UhE', level: 'dragon', fen: '4k2r/1p2ppb1/p2p2p1/q2P1b1p/2r4P/1NP1BP2/PP1Q2P1/K2R3R b k - 4 19', moves: ['a5a2', 'a1a2', 'c4a4'] }, // рейтинг 1414
+  { id: 'lc_6MGGU', level: 'dragon', fen: 'r1b1r1k1/pp2ppbp/2Nq2p1/8/2B5/1P2BP2/P1PQ2PP/2KR3R b - - 0 14', moves: ['d6a3', 'c1b1', 'a3b2'] }, // рейтинг 1459
+  { id: 'lc_SSyj7', level: 'dragon', fen: '4k2r/pp2ppb1/3p2p1/q2P1b2/2r4p/1NP1BP1P/PP1Q2P1/K2R3R b k - 4 18', moves: ['a5a2', 'a1a2', 'c4a4'] }, // рейтинг 1483
+  { id: 'lc_iNphS', level: 'dragon', fen: 'r2q1r1k/pp4bp/6p1/4N3/2BnP3/2N5/PPP1b1P1/R3K2R w KQ - 0 19', moves: ['e5g6'] }, // рейтинг 1548
+  { id: 'lc_QQ1y3', level: 'dragon', fen: 'r1b1r1k1/pp2B2p/3p1n2/5R2/1Pq1P3/8/P1P3PP/Q6K w - - 0 19', moves: ['f5g5', 'g8f7', 'a1f6'] }, // рейтинг 1613
+  { id: 'lc_GvsQc', level: 'dragon', goal: 'Белые: найди сильнейшее продолжение', mate: false, fen: 'r1b2rk1/pp2ppbp/2np2p1/qN6/3NPP2/4B2P/P1PQ2P1/1R3RK1 w - - 5 16', moves: ['d4c6', 'a5d2', 'c6e7'] }, // рейтинг 1631
   // Tactics by theme, from Lichess (CC0). mate: false -> exact moves required
   { id: 'lc_kH0Jh', level: 'fork', goal: 'Чёрные: найди вилку', mate: false, fen: 'rnb1k2r/1p3ppp/p3p3/2p1P3/P1B2Bnq/2P5/1P3PPP/RN1QR1K1 b kq - 2 12', moves: ['h4f2', 'g1h1', 'f2f4'] }, // рейтинг 1226
   { id: 'lc_0PV5p', level: 'fork', goal: 'Чёрные: найди вилку', mate: false, fen: 'r1b1k1r1/p2n1pb1/2pR1np1/q3p1B1/4P3/1PN2Q2/P1P2PP1/2K2BNR b q - 0 14', moves: ['a5a3', 'c1b1', 'a3d6'] }, // рейтинг 1284
