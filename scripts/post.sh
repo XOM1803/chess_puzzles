@@ -25,6 +25,8 @@ if [ ! -f "$DIR/text.txt" ]; then
 fi
 
 URL="https://t.me/$BOT_USERNAME/$APP_NAME?startapp=$POST"
+# optional custom link for the main button (instead of the mini app)
+if [ -f "$DIR/button_url.txt" ]; then URL=$(head -1 "$DIR/button_url.txt"); fi
 if [ -f "$DIR/article.html" ]; then
   # long article: publish it on Telegraph first, then add a second button
   ARTICLE_URL=$(python3 scripts/telegraph.py "$POST")
