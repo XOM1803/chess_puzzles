@@ -36,6 +36,8 @@ if [ -f "$DIR/article.html" ]; then
 else
   KEYBOARD=$(jq -nc --arg t "$BUTTON" --arg u "$URL" '{inline_keyboard: [[{text: $t, url: $u}]]}')
 fi
+# a post without buttons: add an empty file "no_button" to the folder
+if [ -f "$DIR/no_button" ]; then KEYBOARD='{"inline_keyboard": []}'; fi
 PHOTO=$(ls "$DIR"/photo.* 2>/dev/null | head -1 || true)
 API="https://api.telegram.org/bot$TOKEN"
 
